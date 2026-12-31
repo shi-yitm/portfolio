@@ -1,125 +1,1553 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="night">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
+<meta name="description" content="shi. — 软件工程大三 / Java 开发者，折腾 AI Agent 与实用小工具，正在准备 2028 考研。">
 <title>shi. — 个人作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0c0f14;--bg2:#14181f;--line:#2a3038;--fg:#e8edf3;--dim:#8b949e;--acc:#ff7b29;--acc2:#ffa657;--ease:cubic-bezier(.22,1,.36,1)}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:var(--acc2);text-decoration:none}
-section{scroll-margin-top:72px}
-nav{position:fixed;top:0;left:0;right:0;z-index:9;background:rgba(12,15,20,.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px}
-.logo{font-weight:800;font-size:20px}
-.logo b{color:var(--acc)}
-nav .links a{color:var(--dim);margin-left:22px;font-size:14px;transition:color .25s var(--ease)}
-nav .links a:hover{color:var(--acc)}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 24px 48px;max-width:960px;margin:0 auto}
-.hero h1{font-size:clamp(56px,12vw,120px);font-weight:900;line-height:1.1;background:linear-gradient(120deg,var(--fg) 30%,var(--acc) 60%,var(--acc2) 75%,var(--fg) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 14s ease-in-out infinite}
-@keyframes flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.hero .sub{color:var(--acc2);font-size:clamp(16px,3vw,22px);margin:12px 0 8px;font-weight:600}
-.hero p{color:var(--dim);max-width:520px}
-.btns{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:10px 24px;border-radius:9px;font-size:15px;font-weight:600;border:1px solid var(--acc);transition:transform .3s var(--ease),background .3s,border-color .3s,box-shadow .3s}
+:root{
+  --bg:#070b12;
+  --bg-elev:#0d1420;
+  --surface:rgba(16,23,36,.62);
+  --surface-strong:rgba(21,31,48,.82);
+  --surface-hover:rgba(26,38,58,.78);
+  --border:rgba(205,224,245,.10);
+  --border-strong:rgba(205,224,245,.20);
+  --specular:rgba(235,245,255,.16);
+  --fg:#edf2f7;
+  --fg-2:#9fb0c6;
+  --fg-3:#687a92;
+  --ice:#9cc9ec;
+  --ice-soft:rgba(156,201,236,.12);
+  --ice-border:rgba(156,201,236,.28);
+  --warm:#e8a87c;
+  --warm-soft:rgba(232,168,124,.13);
+  --warm-border:rgba(232,168,124,.32);
+  --btn-bg:#edf2f7;
+  --btn-fg:#070b12;
+  --btn-hover:#ffffff;
+  --shadow:0 24px 60px rgba(0,0,0,.42);
+  --shadow-hover:0 28px 72px rgba(0,0,0,.55),0 0 0 1px rgba(156,201,236,.22);
+  --glow-top:radial-gradient(68% 46% at 50% -6%,rgba(126,184,234,.16) 0%,rgba(126,184,234,.04) 48%,transparent 78%);
+  --glow-warm:radial-gradient(38% 30% at 86% 12%,rgba(232,168,124,.09) 0%,transparent 70%);
+  --spotlight:rgba(156,201,236,.11);
+  --font-serif:"Instrument Serif","Noto Serif SC","Songti SC","STSong",Georgia,serif;
+  --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --font-mono:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --radius:20px;
+}
+
+[data-theme="frost"]{
+  --bg:#f3f5f8;
+  --bg-elev:#ffffff;
+  --surface:rgba(255,255,255,.72);
+  --surface-strong:rgba(255,255,255,.90);
+  --surface-hover:rgba(255,255,255,.96);
+  --border:rgba(17,28,45,.09);
+  --border-strong:rgba(17,28,45,.17);
+  --specular:rgba(255,255,255,.95);
+  --fg:#111827;
+  --fg-2:#475569;
+  --fg-3:#7c8b9e;
+  --ice:#2d6187;
+  --ice-soft:rgba(45,97,135,.08);
+  --ice-border:rgba(45,97,135,.22);
+  --warm:#c46835;
+  --warm-soft:rgba(196,104,53,.10);
+  --warm-border:rgba(196,104,53,.26);
+  --btn-bg:#111827;
+  --btn-fg:#f8fafc;
+  --btn-hover:#1f2937;
+  --shadow:0 18px 46px rgba(15,23,42,.07);
+  --shadow-hover:0 24px 60px rgba(15,23,42,.11),0 0 0 1px rgba(45,97,135,.20);
+  --glow-top:radial-gradient(72% 48% at 50% -8%,rgba(128,179,218,.24) 0%,rgba(196,220,240,.10) 46%,transparent 76%);
+  --glow-warm:radial-gradient(36% 28% at 86% 12%,rgba(232,168,124,.14) 0%,transparent 70%);
+  --spotlight:rgba(45,97,135,.07);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);color-scheme:dark}
+html[data-theme="frost"]{color-scheme:light}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--font-sans);
+  font-size:15px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  transition:background .45s var(--ease),color .45s var(--ease);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+section{scroll-margin-top:96px}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:8px}
+
+/* Ambient winter atmosphere */
+.atmosphere{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:var(--glow-top),var(--glow-warm);
+  transition:background-image .5s var(--ease);
+}
+.atmosphere::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.028;
+  background-image:radial-gradient(currentColor .6px,transparent .6px);
+  background-size:22px 22px;
+}
+#snow-canvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+  transition:opacity .6s var(--ease);
+}
+body.snow-paused #snow-canvas{opacity:0}
+
+/* Top scroll hairline */
+.scroll-line{
+  position:fixed;
+  top:0;
+  left:0;
+  height:2px;
+  width:0;
+  z-index:60;
+  background:linear-gradient(90deg,var(--ice),var(--warm));
+  opacity:.85;
+  transition:width .08s linear;
+}
+
+/* Floating glass navigation */
+.nav-wrap{
+  position:fixed;
+  top:16px;
+  left:0;
+  right:0;
+  z-index:40;
+  display:flex;
+  justify-content:center;
+  padding:0 16px;
+  pointer-events:none;
+}
+.nav{
+  pointer-events:auto;
+  width:100%;
+  max-width:1040px;
+  height:56px;
+  padding:0 12px 0 20px;
+  border-radius:999px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  box-shadow:inset 0 1px 0 var(--specular),0 12px 32px rgba(0,0,0,.18);
+  backdrop-filter:blur(22px) saturate(165%);
+  -webkit-backdrop-filter:blur(22px) saturate(165%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  transition:background .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease);
+}
+.brand{
+  display:inline-flex;
+  align-items:baseline;
+  gap:8px;
+  font-family:var(--font-serif);
+  font-size:25px;
+  font-weight:600;
+  letter-spacing:-.02em;
+  line-height:1;
+}
+.brand i{font-style:normal;color:var(--warm)}
+.brand-season{
+  font-family:var(--font-mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-3);
+  border-left:1px solid var(--border-strong);
+  padding-left:10px;
+  transform:translateY(-2px);
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.nav-links a{
+  padding:7px 14px;
+  border-radius:999px;
+  font-size:13.5px;
+  color:var(--fg-2);
+  transition:color .25s var(--ease),background .25s var(--ease);
+}
+.nav-links a:hover{color:var(--fg)}
+.nav-links a.active{
+  color:var(--fg);
+  background:var(--ice-soft);
+}
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.icon-pill{
+  height:34px;
+  padding:0 12px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--fg-2);
+  font-size:12.5px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:all .25s var(--ease);
+}
+.icon-pill:hover{
+  color:var(--fg);
+  border-color:var(--border-strong);
+  background:var(--ice-soft);
+}
+.icon-pill[aria-pressed="true"]{
+  color:var(--ice);
+  border-color:var(--ice-border);
+  background:var(--ice-soft);
+}
+.icon-pill svg{width:14px;height:14px;flex-shrink:0}
+
+/* Page container */
+main,footer{position:relative;z-index:2}
+.container{
+  width:100%;
+  max-width:1040px;
+  margin:0 auto;
+  padding:0 24px;
+}
+
+/* Hero */
+.hero{
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  padding:116px 0 64px;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);
+  gap:44px;
+  align-items:center;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:6px 14px 6px 10px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  backdrop-filter:blur(12px);
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  letter-spacing:.08em;
+  color:var(--fg-2);
+  margin-bottom:24px;
+}
+.eyebrow-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--warm);
+  box-shadow:0 0 12px var(--warm);
+  animation:pulse 3s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+
+.hero-title{
+  font-family:var(--font-serif);
+  font-size:clamp(54px,7.5vw,92px);
+  line-height:1.02;
+  letter-spacing:-.03em;
+  font-weight:600;
+  margin-bottom:18px;
+}
+.hero-title .dot{color:var(--warm)}
+.hero-title .tagline{
+  display:block;
+  margin-top:12px;
+  font-family:var(--font-serif);
+  font-size:clamp(24px,3.2vw,36px);
+  line-height:1.35;
+  letter-spacing:-.01em;
+  font-weight:500;
+  color:var(--fg);
+}
+.hero-title .tagline em{
+  font-style:italic;
+  background:linear-gradient(120deg,var(--ice) 0%,var(--fg) 52%,var(--warm) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-desc{
+  font-size:16px;
+  color:var(--fg-2);
+  max-width:490px;
+  margin-bottom:32px;
+  line-height:1.8;
+}
+.hero-cta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  height:44px;
+  padding:0 22px;
+  border-radius:12px;
+  font-size:14.5px;
+  font-weight:600;
+  transition:transform .3s var(--ease),background .25s var(--ease),border-color .25s var(--ease),box-shadow .3s var(--ease),color .25s var(--ease);
+}
 .btn:hover{transform:translateY(-2px)}
-.btn.pri{background:var(--acc);color:#0c0f14}
-.btn.pri:hover{background:var(--acc2);border-color:var(--acc2);box-shadow:0 8px 24px rgba(255,123,41,.25)}
-.btn.sec{color:var(--acc2)}
-.btn.sec:hover{background:rgba(255,123,41,.12)}
-section{max-width:960px;margin:0 auto;padding:80px 24px 0}
-h2{font-size:28px;margin-bottom:8px}
-h2::before{content:"// ";color:var(--acc)}
-.sec-desc{color:var(--dim);margin-bottom:28px;font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-6px) scale(1.02);border-color:var(--acc);box-shadow:0 16px 40px rgba(0,0,0,.45),0 4px 16px rgba(255,123,41,.12)}
-.card h3{font-size:18px;margin-bottom:8px}
-.card p{color:var(--dim);font-size:14px;flex:1}
-.tags{margin:16px 0;display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:12px;color:var(--acc2);background:rgba(255,123,41,.1);border:1px solid rgba(255,123,41,.3);padding:2px 10px;border-radius:99px}
-.card .more{font-size:14px;font-weight:600;transition:color .2s}
-.card .more:hover{color:var(--acc)}
-.wall{display:flex;flex-wrap:wrap;gap:10px}
-.wall .tag{font-size:14px;padding:6px 16px}
-.kaoyan{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:28px;overflow:hidden}
-.kaoyan::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(120deg,transparent 30%,rgba(255,123,41,.6),transparent 70%);background-size:220% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:flow 8s ease-in-out infinite;pointer-events:none}
-.kaoyan h3{font-size:22px;margin-bottom:10px}
-.kaoyan p{color:var(--dim);margin-bottom:6px;font-size:15px}
-.kaoyan .strong{color:var(--fg)}
-.about p{color:var(--dim);max-width:620px}
-.about .strong{color:var(--fg)}
-footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 24px;text-align:center;color:var(--dim);font-size:14px}
-footer a{margin:0 10px;transition:color .2s}
-footer a:hover{color:var(--acc)}
-.js .fade{opacity:0}
-.js .fade.in{opacity:1;animation:rise .9s var(--ease) backwards;animation-delay:calc(var(--i,0)*90ms)}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-.js .hero>*{opacity:0;transform:translateY(28px);animation:up 1s var(--ease) forwards}
-.js .hero>*:nth-child(1){animation-delay:.05s}
-.js .hero>*:nth-child(2){animation-delay:.2s}
-.js .hero>*:nth-child(3){animation-delay:.35s}
-.js .hero>*:nth-child(4){animation-delay:.5s}
-@keyframes up{to{opacity:1;transform:none}}
-@media(max-width:600px){nav{padding:0 16px}nav .links a{margin-left:14px;font-size:13px}section{padding-top:56px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .fade,.js .hero>*{opacity:1!important;transform:none!important}html{scroll-behavior:auto}}
+.btn-primary{
+  background:var(--btn-bg);
+  color:var(--btn-fg);
+  box-shadow:0 10px 26px rgba(0,0,0,.18);
+}
+.btn-primary:hover{
+  background:var(--btn-hover);
+  box-shadow:0 14px 34px rgba(156,201,236,.18);
+}
+.btn-secondary{
+  background:var(--surface);
+  color:var(--fg);
+  border:1px solid var(--border-strong);
+  backdrop-filter:blur(12px);
+}
+.btn-secondary:hover{
+  border-color:var(--ice-border);
+  background:var(--surface-hover);
+}
+.btn-ghost{
+  color:var(--fg-2);
+  padding:0 10px;
+  font-weight:500;
+}
+.btn-ghost:hover{color:var(--fg)}
+
+/* Hero winter desk status card */
+.winter-card{
+  position:relative;
+  border-radius:var(--radius);
+  padding:26px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  box-shadow:inset 0 1px 0 var(--specular),var(--shadow);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  overflow:hidden;
+}
+.winter-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(280px circle at var(--mx,80%) var(--my,15%),var(--spotlight),transparent 68%);
+  pointer-events:none;
+  opacity:.9;
+}
+.winter-card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.12em;
+  color:var(--fg-3);
+}
+.flake-mark{
+  width:18px;
+  height:18px;
+  color:var(--ice);
+  opacity:.85;
+  animation:slowspin 34s linear infinite;
+}
+@keyframes slowspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.countdown-box{
+  padding:18px 18px 16px;
+  border-radius:14px;
+  background:var(--ice-soft);
+  border:1px solid var(--ice-border);
+  margin-bottom:20px;
+}
+.countdown-label{
+  font-size:12px;
+  color:var(--ice);
+  letter-spacing:.04em;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.countdown-num{
+  margin-top:6px;
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+}
+.countdown-num strong{
+  font-family:var(--font-serif);
+  font-size:48px;
+  line-height:1;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  color:var(--fg);
+}
+.countdown-num span{
+  font-size:14px;
+  color:var(--fg-2);
+}
+.status-list{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+}
+.status-list li{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:16px;
+  padding:11px 0;
+  border-top:1px solid var(--border);
+  font-size:13.5px;
+}
+.status-list .k{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.1em;
+  color:var(--fg-3);
+  flex-shrink:0;
+}
+.status-list .v{
+  color:var(--fg);
+  text-align:right;
+  font-weight:500;
+}
+.winter-quote{
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px dashed var(--border-strong);
+  font-size:12.5px;
+  color:var(--fg-3);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.winter-quote span:last-child{
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--warm);
+}
+
+/* Section headers */
+.section{padding:88px 0 0}
+.sec-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  margin-bottom:32px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--border);
+}
+.sec-kicker{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  letter-spacing:.14em;
+  color:var(--ice);
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.sec-head h2{
+  font-family:var(--font-serif);
+  font-size:clamp(28px,4vw,38px);
+  line-height:1.15;
+  font-weight:600;
+  letter-spacing:-.02em;
+}
+.sec-sub{
+  font-size:14px;
+  color:var(--fg-2);
+  max-width:340px;
+  text-align:right;
+}
+
+/* Bento projects */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+.card{
+  position:relative;
+  border-radius:var(--radius);
+  padding:28px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  box-shadow:inset 0 1px 0 var(--specular),var(--shadow);
+  backdrop-filter:blur(18px) saturate(145%);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  transition:transform .45s var(--ease),border-color .35s var(--ease),box-shadow .45s var(--ease),background .35s var(--ease);
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),var(--spotlight),transparent 65%);
+  opacity:0;
+  transition:opacity .35s var(--ease);
+  pointer-events:none;
+}
+.card:hover{
+  transform:translateY(-5px);
+  border-color:var(--border-strong);
+  background:var(--surface-hover);
+  box-shadow:inset 0 1px 0 var(--specular),var(--shadow-hover);
+}
+.card:hover::before{opacity:1}
+
+.card-featured{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:32px;
+  align-items:center;
+  padding:32px;
+}
+.card-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  letter-spacing:.1em;
+  color:var(--fg-3);
+  margin-bottom:16px;
+}
+.badge-warm{
+  padding:3px 10px;
+  border-radius:999px;
+  background:var(--warm-soft);
+  border:1px solid var(--warm-border);
+  color:var(--warm);
+  font-size:11px;
+  letter-spacing:.06em;
+}
+.card h3{
+  font-family:var(--font-serif);
+  font-size:25px;
+  line-height:1.25;
+  font-weight:600;
+  margin-bottom:10px;
+}
+.card-featured h3{font-size:30px}
+.card p{
+  color:var(--fg-2);
+  font-size:14.5px;
+  line-height:1.78;
+  flex:1;
+}
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:20px 0 22px;
+}
+.tag{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--fg-2);
+  background:var(--ice-soft);
+  border:1px solid var(--border);
+  padding:4px 11px;
+  border-radius:999px;
+  transition:border-color .25s,color .25s;
+}
+.card:hover .tag{border-color:var(--ice-border)}
+.card-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:14px;
+  font-weight:600;
+  color:var(--ice);
+  width:fit-content;
+}
+.card-link span{transition:transform .28s var(--ease)}
+.card-link:hover{color:var(--warm)}
+.card-link:hover span{transform:translateX(4px)}
+
+/* Miniature Study Desk UI preview inside featured card */
+.desk-preview{
+  border-radius:16px;
+  padding:18px;
+  background:var(--bg-elev);
+  border:1px solid var(--border);
+  box-shadow:inset 0 1px 0 var(--specular),0 18px 40px rgba(0,0,0,.22);
+}
+.desk-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:12px;
+  margin-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.desk-dots{display:flex;gap:6px}
+.desk-dots i{width:8px;height:8px;border-radius:50%;background:var(--border-strong);display:block}
+.desk-dots i:first-child{background:var(--warm);opacity:.75}
+.desk-url{
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--fg-3);
+}
+.desk-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.desk-tile{
+  padding:12px;
+  border-radius:12px;
+  background:var(--surface);
+  border:1px solid var(--border);
+}
+.desk-tile.full{grid-column:1 / -1}
+.desk-tile small{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--fg-3);
+  margin-bottom:6px;
+}
+.desk-tile strong{
+  font-size:15px;
+  font-weight:600;
+  color:var(--fg);
+}
+.desk-checks{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  margin-top:4px;
+}
+.desk-check{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12.5px;
+  color:var(--fg-2);
+}
+.desk-check i{
+  width:14px;
+  height:14px;
+  border-radius:4px;
+  border:1px solid var(--ice-border);
+  background:var(--ice-soft);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-style:normal;
+  font-size:10px;
+  color:var(--ice);
+  flex-shrink:0;
+}
+.desk-check.done{color:var(--fg)}
+.desk-bars{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.desk-bar-row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--fg-2)}
+.desk-bar-row span:first-child{width:40px;flex-shrink:0}
+.desk-track{flex:1;height:5px;border-radius:99px;background:var(--border);overflow:hidden}
+.desk-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ice),var(--warm))}
+
+/* Skills 3-column structured matrix */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.skill-group{
+  border-radius:var(--radius);
+  padding:24px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  box-shadow:inset 0 1px 0 var(--specular),var(--shadow);
+  backdrop-filter:blur(16px);
+  transition:border-color .3s var(--ease),transform .35s var(--ease);
+}
+.skill-group:hover{
+  transform:translateY(-3px);
+  border-color:var(--border-strong);
+}
+.skill-group-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+}
+.skill-group h3{
+  font-size:15px;
+  font-weight:600;
+  color:var(--fg);
+}
+.skill-group .num{
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--fg-3);
+}
+.skill-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.skill-pill{
+  font-size:13.5px;
+  padding:6px 13px;
+  border-radius:10px;
+  background:var(--bg-elev);
+  border:1px solid var(--border);
+  color:var(--fg-2);
+  transition:color .25s,border-color .25s,transform .25s var(--ease);
+}
+.skill-pill:hover{
+  color:var(--fg);
+  border-color:var(--ice-border);
+  transform:translateY(-1px);
+}
+
+/* Kaoyan winter chapter */
+.kaoyan-panel{
+  position:relative;
+  border-radius:24px;
+  padding:36px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  box-shadow:inset 0 1px 0 var(--specular),var(--shadow);
+  backdrop-filter:blur(22px) saturate(155%);
+  overflow:hidden;
+}
+.kaoyan-panel::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  padding:1px;
+  background:linear-gradient(125deg,transparent 20%,var(--ice-border) 48%,var(--warm-border) 62%,transparent 82%);
+  background-size:240% 100%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  animation:shimmer 11s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+.kaoyan-top{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-bottom:28px;
+}
+.kaoyan-top h3{
+  font-family:var(--font-serif);
+  font-size:clamp(26px,3.6vw,36px);
+  line-height:1.2;
+  font-weight:600;
+}
+.kaoyan-pill{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  padding:8px 14px;
+  border-radius:999px;
+  background:var(--warm-soft);
+  border:1px solid var(--warm-border);
+  color:var(--warm);
+  font-variant-numeric:tabular-nums;
+}
+.subjects-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:28px;
+}
+.subject{
+  padding:18px 20px;
+  border-radius:16px;
+  background:var(--bg-elev);
+  border:1px solid var(--border);
+}
+.subject small{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.1em;
+  color:var(--ice);
+  margin-bottom:6px;
+}
+.subject strong{
+  display:block;
+  font-size:17px;
+  font-weight:600;
+  margin-bottom:4px;
+}
+.subject span{
+  font-size:13px;
+  color:var(--fg-2);
+}
+.kaoyan-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:18px;
+  padding-top:22px;
+  border-top:1px solid var(--border);
+}
+.kaoyan-goal{
+  font-size:15px;
+  color:var(--fg-2);
+}
+.kaoyan-goal strong{color:var(--fg);font-weight:600}
+
+/* About editorial section */
+.about-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);
+  gap:28px;
+  align-items:start;
+}
+.about-lead{
+  font-family:var(--font-serif);
+  font-size:clamp(22px,2.8vw,28px);
+  line-height:1.68;
+  color:var(--fg-2);
+  font-weight:500;
+}
+.about-lead strong{
+  color:var(--fg);
+  font-weight:600;
+  background:linear-gradient(transparent 68%,var(--ice-soft) 68%);
+  padding:0 2px;
+}
+.about-facts{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.fact{
+  padding:16px 18px;
+  border-radius:16px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.fact-ico{
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  background:var(--ice-soft);
+  border:1px solid var(--ice-border);
+  color:var(--ice);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.fact-ico.warm{
+  background:var(--warm-soft);
+  border-color:var(--warm-border);
+  color:var(--warm);
+}
+.fact-ico svg{width:18px;height:18px}
+.fact strong{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.fact span{font-size:12.5px;color:var(--fg-2)}
+
+/* Footer */
+footer{
+  margin-top:104px;
+  padding:32px 0 44px;
+  border-top:1px solid var(--border);
+}
+.foot-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+  font-size:13.5px;
+  color:var(--fg-3);
+}
+.foot-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.foot-links{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.foot-links a{color:var(--fg-2);transition:color .2s}
+.foot-links a:hover{color:var(--ice)}
+
+/* Reveal animations */
+.js .reveal{opacity:0;transform:translateY(24px)}
+.js .reveal.in{
+  opacity:1;
+  transform:none;
+  transition:opacity .85s var(--ease),transform .85s var(--ease);
+  transition-delay:var(--d,0ms);
+}
+
+/* Responsive */
+@media(max-width:880px){
+  .hero{min-height:auto;padding:108px 0 36px}
+  .hero-grid,.card-featured,.about-grid{grid-template-columns:1fr}
+  .skills-grid,.subjects-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .sec-sub{text-align:left}
+  .brand-season{display:none}
+}
+@media(max-width:600px){
+  .container{padding:0 18px}
+  .nav{padding:0 10px 0 16px;height:52px}
+  .nav-links{display:none}
+  .icon-pill span{display:none}
+  .icon-pill{width:34px;padding:0;justify-content:center}
+  .card,.card-featured,.kaoyan-panel,.winter-card{padding:22px}
+  .desk-grid{grid-template-columns:1fr}
+  .section{padding-top:68px}
+  footer{margin-top:76px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1!important;transform:none!important}
+  #snow-canvas{display:none}
+}
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
-<nav><div class="logo">shi<b>.</b></div><div class="links"><a href="#projects">项目</a><a href="#skills">技能</a><a href="#kaoyan">考研</a><a href="#about">关于</a></div></nav>
+<script>
+document.documentElement.classList.add('js');
+try{
+  var saved=localStorage.getItem('shi-winter-theme');
+  if(saved==='frost'||saved==='night'){
+    document.documentElement.setAttribute('data-theme',saved);
+    var mt=document.querySelector('meta[name="theme-color"]');
+    if(mt)mt.setAttribute('content',saved==='frost'?'#f3f5f8':'#070b12');
+  }
+}catch(e){}
+</script>
 
-<header class="hero">
-<h1>shi<span style="color:var(--acc)">.</span></h1>
-<div class="sub">软件工程大三 / Java 开发者</div>
-<p>喜欢折腾 AI 和做小工具，正在准备 2028 考研。</p>
-<div class="btns"><a class="btn pri" href="https://github.com/shi-yitm" target="_blank">GitHub</a><a class="btn sec" href="https://shi-yitm.github.io" target="_blank">博客</a></div>
-</header>
+<div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+<div class="atmosphere" aria-hidden="true"></div>
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-<section id="projects">
-<h2>项目作品</h2>
-<p class="sec-desc">课设、练手和自己真正在用的东西。</p>
-<div class="cards">
-<div class="card fade" style="--i:0"><h3>考研自习室</h3><p>为考研人做的复习规划站，倒计时 + 三科分阶段计划，也是我自己每天在用的工具。</p><div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">SQLite</span></div><a class="more" href="https://shi-yitm.github.io" target="_blank">访问 →</a></div>
-<div class="card fade" style="--i:1"><h3>超市商品库存管理系统</h3><p>Spring Boot 课程设计，用事务防超卖，库存流水全程可追溯。</p><div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">MyBatis-Plus</span><span class="tag">MySQL</span></div><a class="more" href="https://github.com/shi-yitm" target="_blank">查看源码 →</a></div>
-<div class="card fade" style="--i:2"><h3>个人博客 CMS</h3><p>Node + Express + SQLite 自研 CMS，一键生成静态站部署到 GitHub Pages。</p><div class="tags"><span class="tag">Node.js</span><span class="tag">SQLite</span></div><a class="more" href="https://shi-yitm.github.io" target="_blank">查看效果 →</a></div>
+<div class="nav-wrap">
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span>shi<i>.</i></span>
+      <span class="brand-season">WINTER · 26</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#projects">作品</a>
+      <a href="#skills">技能</a>
+      <a href="#kaoyan">考研</a>
+      <a href="#about">关于</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-pill" id="snowToggle" type="button" aria-pressed="true" aria-label="开关落雪效果" title="开关落雪效果">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/>
+          <path d="m9.5 4.5 2.5 2.5 2.5-2.5M9.5 19.5 12 17l2.5 2.5M4.5 9.5 7 12l-2.5 2.5M19.5 9.5 17 12l2.5 2.5"/>
+        </svg>
+        <span id="snowLabel">落雪</span>
+      </button>
+      <button class="icon-pill" id="themeToggle" type="button" aria-label="切换雪夜与晴雪主题" title="切换雪夜 / 晴雪">
+        <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+        <span id="themeLabel">雪夜</span>
+      </button>
+    </div>
+  </nav>
 </div>
-</section>
 
-<section id="skills">
-<h2>技能栈</h2>
-<p class="sec-desc">日常在用的工具和语言。</p>
-<div class="wall">
-<span class="tag fade" style="--i:0">Java</span><span class="tag fade" style="--i:1">C++</span><span class="tag fade" style="--i:2">Python</span><span class="tag fade" style="--i:3">Spring Boot</span><span class="tag fade" style="--i:4">MyBatis-Plus</span><span class="tag fade" style="--i:5">MySQL</span><span class="tag fade" style="--i:6">Node.js</span><span class="tag fade" style="--i:7">Express</span><span class="tag fade" style="--i:8">SQLite</span><span class="tag fade" style="--i:9">Git</span><span class="tag fade" style="--i:10">Linux</span><span class="tag fade" style="--i:11">算法竞赛</span>
-</div>
-</section>
+<main id="top">
+  <header class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow reveal" style="--d:40ms">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>软件工程大三 · JAVA DEVELOPER</span>
+          </div>
+          <h1 class="hero-title reveal" style="--d:120ms">
+            shi<span class="dot">.</span>
+            <span class="tagline">在冬天安静写代码，<br>也造一些<em>顺手的小工具</em>。</span>
+          </h1>
+          <p class="hero-desc reveal" style="--d:200ms">
+            偏好扎实的后端工程，最近沉迷折腾 AI Agent 与自动化工作流，同时稳步推进 2028 考研。
+          </p>
+          <div class="hero-cta reveal" style="--d:280ms">
+            <a class="btn btn-primary" href="https://shi-yitm.github.io" target="_blank" rel="noopener noreferrer">进入考研自习室 <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="https://github.com/shi-yitm" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="#projects">浏览作品 ↓</a>
+          </div>
+        </div>
 
-<section id="kaoyan">
-<h2>考研进行时</h2>
-<p class="sec-desc">目标已定，剩下的就是执行。</p>
-<div class="kaoyan fade">
-<h3>2028 考研</h3>
-<p>科目：<span class="strong">数学二 / 英语二 / 408</span></p>
-<p>目标：专硕，去大城市，一边读研一边把技术做深。</p>
-<div class="btns" style="margin-top:20px"><a class="btn pri" href="https://shi-yitm.github.io" target="_blank">进入考研自习室</a></div>
-</div>
-</section>
+        <aside class="winter-card reveal" style="--d:220ms" aria-label="冬日状态卡">
+          <div class="winter-card-head">
+            <span>WINTER DESK // STATUS</span>
+            <svg class="flake-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/>
+              <path d="m10 4 2 2 2-2M10 20l2-2 2 2M4 10l2 2-2 2M20 10l-2 2 2 2"/>
+            </svg>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-label">
+              <span>2028 考研初试倒计时</span>
+              <span>2027.12.25</span>
+            </div>
+            <div class="countdown-num">
+              <strong id="heroDays">—</strong>
+              <span>天 · 稳步推进中</span>
+            </div>
+          </div>
+          <ul class="status-list">
+            <li><span class="k">SUBJECTS</span><span class="v">数学二 · 英语二 · 408</span></li>
+            <li><span class="k">PRIMARY</span><span class="v">Java / Spring Boot / Node.js</span></li>
+            <li><span class="k">EXPLORING</span><span class="v">AI Agent 工作流自动化</span></li>
+            <li><span class="k">OFFLINE</span><span class="v">健身房举铁 · CS2</span></li>
+          </ul>
+          <div class="winter-quote">
+            <span>冬藏蓄力，静待花开。</span>
+            <span>WINTER EDITION</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
 
-<section id="about" class="about">
-<h2>关于我</h2>
-<p class="fade">不写代码的时候在健身房举铁，或者打两把 CS2 放松。最近沉迷折腾 AI agent，给自己的工作流写了一堆自动化小脚本——能偷懒的事情绝不手动。</p>
-</section>
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-kicker">01 / Selected Works</p>
+          <h2>项目作品</h2>
+        </div>
+        <p class="sec-sub">课设、练手，以及我自己每天真正在用的工具。</p>
+      </div>
 
-<footer class="fade">
-<div>© 2026 shi</div>
-<div style="margin-top:8px"><a href="https://github.com/shi-yitm" target="_blank">GitHub</a><a href="https://shi-yitm.github.io" target="_blank">博客</a></div>
+      <div class="projects-grid">
+        <article class="card card-featured reveal" style="--d:60ms">
+          <div>
+            <div class="card-meta">
+              <span>01 · STUDY TOOL</span>
+              <span class="badge-warm">正在日用</span>
+            </div>
+            <h3>考研自习室</h3>
+            <p>为考研人做的复习规划站，集成了初试倒计时、数二/英二/408 分阶段计划、英语专注阅读器与个人词汇本，也是我自己每天都在用的主力工具。</p>
+            <div class="tags">
+              <span class="tag">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">GitHub Pages</span>
+            </div>
+            <a class="card-link" href="https://shi-yitm.github.io" target="_blank" rel="noopener noreferrer">访问考研自习室 <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="desk-preview" aria-hidden="true">
+            <div class="desk-bar">
+              <div class="desk-dots"><i></i><i></i><i></i></div>
+              <span class="desk-url">shi-yitm.github.io</span>
+            </div>
+            <div class="desk-grid">
+              <div class="desk-tile">
+                <small>DAILY DESK</small>
+                <div class="desk-checks">
+                  <div class="desk-check done"><i>✓</i> 读一篇英文文章</div>
+                  <div class="desk-check done"><i>✓</i> 复习到期词汇</div>
+                  <div class="desk-check"><i>·</i> 推进专业课一节</div>
+                </div>
+              </div>
+              <div class="desk-tile">
+                <small>STUDY TRACK</small>
+                <div class="desk-bars">
+                  <div class="desk-bar-row"><span>数学二</span><div class="desk-track"><div class="desk-fill" style="width:74%"></div></div></div>
+                  <div class="desk-bar-row"><span>英语二</span><div class="desk-track"><div class="desk-fill" style="width:82%"></div></div></div>
+                  <div class="desk-bar-row"><span>408</span><div class="desk-track"><div class="desk-fill" style="width:65%"></div></div></div>
+                </div>
+              </div>
+              <div class="desk-tile full" style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <small style="margin-bottom:2px">FOCUS READER</small>
+                  <strong>点词释义 · 间隔复习词汇本</strong>
+                </div>
+                <span style="font-family:var(--font-mono);font-size:11px;color:var(--ice)">LIVE</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--d:120ms">
+          <div class="card-meta">
+            <span>02 · BACKEND SYSTEM</span>
+            <span>Spring Boot</span>
+          </div>
+          <h3>超市商品库存管理系统</h3>
+          <p>Spring Boot 课程设计，利用数据库事务机制防止并发超卖，库存入库、出库与变更流水全程可追溯。</p>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">MyBatis-Plus</span>
+            <span class="tag">MySQL</span>
+          </div>
+          <a class="card-link" href="https://github.com/shi-yitm" target="_blank" rel="noopener noreferrer">查看源码 <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card reveal" style="--d:180ms">
+          <div class="card-meta">
+            <span>03 · PUBLISHING ENGINE</span>
+            <span>Static CMS</span>
+          </div>
+          <h3>个人博客 CMS</h3>
+          <p>Node + Express + SQLite 自研轻量内容管理系统，支持本地编写并一键生成静态站部署到 GitHub Pages。</p>
+          <div class="tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Express</span>
+            <span class="tag">SQLite</span>
+          </div>
+          <a class="card-link" href="https://shi-yitm.github.io" target="_blank" rel="noopener noreferrer">查看效果 <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-kicker">02 / Toolkit</p>
+          <h2>技能栈</h2>
+        </div>
+        <p class="sec-sub">日常写项目、刷题和搭工具时最顺手的语言与技术。</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group reveal" style="--d:40ms">
+          <div class="skill-group-head">
+            <h3>核心语言</h3>
+            <span class="num">01</span>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill">Java</span>
+            <span class="skill-pill">C++</span>
+            <span class="skill-pill">Python</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal" style="--d:110ms">
+          <div class="skill-group-head">
+            <h3>后端与数据</h3>
+            <span class="num">02</span>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill">Spring Boot</span>
+            <span class="skill-pill">MyBatis-Plus</span>
+            <span class="skill-pill">MySQL</span>
+            <span class="skill-pill">Node.js</span>
+            <span class="skill-pill">Express</span>
+            <span class="skill-pill">SQLite</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal" style="--d:180ms">
+          <div class="skill-group-head">
+            <h3>工程与基础</h3>
+            <span class="num">03</span>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill">Git</span>
+            <span class="skill-pill">Linux</span>
+            <span class="skill-pill">算法竞赛</span>
+            <span class="skill-pill">AI Agent</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kaoyan" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-kicker">03 / Winter Chapter</p>
+          <h2>考研进行时</h2>
+        </div>
+        <p class="sec-sub">目标已定，剩下的就是每天把进度往前推一点。</p>
+      </div>
+
+      <div class="kaoyan-panel reveal" style="--d:80ms">
+        <div class="kaoyan-top">
+          <div>
+            <p class="sec-kicker" style="margin-bottom:8px">2028 POSTGRADUATE EXAM</p>
+            <h3>把长期主义，拆进每一个冬日自习夜。</h3>
+          </div>
+          <div class="kaoyan-pill" id="kaoyanBadge">距离初试还有 — 天</div>
+        </div>
+
+        <div class="subjects-grid">
+          <div class="subject">
+            <small>MATH II</small>
+            <strong>数学二</strong>
+            <span>高等数学 · 线性代数 · 错题复盘</span>
+          </div>
+          <div class="subject">
+            <small>ENGLISH II</small>
+            <strong>英语二</strong>
+            <span>每日词汇 · 真题精读 · 翻译与写作</span>
+          </div>
+          <div class="subject">
+            <small>CS 408</small>
+            <strong>计算机学科基础</strong>
+            <span>数据结构 · 计组 · 操作系统 · 计网</span>
+          </div>
+        </div>
+
+        <div class="kaoyan-foot">
+          <p class="kaoyan-goal"><strong>目标：</strong>专硕，去大城市，一边读研一边把技术做深。</p>
+          <a class="btn btn-primary" href="https://shi-yitm.github.io" target="_blank" rel="noopener noreferrer">进入考研自习室 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-kicker">04 / About</p>
+          <h2>关于我</h2>
+        </div>
+        <p class="sec-sub">代码之外的节奏，和一点自动化执念。</p>
+      </div>
+
+      <div class="about-grid">
+        <p class="about-lead reveal" style="--d:60ms">
+          不写代码的时候在<strong>健身房举铁</strong>，或者打两把 <strong>CS2</strong> 放松。最近沉迷折腾 <strong>AI Agent</strong>，给自己的工作流写了一堆自动化小脚本——能偷懒的事情绝不手动。
+        </p>
+
+        <div class="about-facts reveal" style="--d:140ms">
+          <div class="fact">
+            <div class="fact-ico warm" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4Z"/><path d="M9 14h.01M15 14h.01"/></svg>
+            </div>
+            <div>
+              <strong>AI Agent &amp; 自动化脚本</strong>
+              <span>把重复工作交给脚本，把时间留给思考</span>
+            </div>
+          </div>
+          <div class="fact">
+            <div class="fact-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>
+            </div>
+            <div>
+              <strong>健身房举铁</strong>
+              <span>写代码靠脑力，备考长跑靠体力</span>
+            </div>
+          </div>
+          <div class="fact">
+            <div class="fact-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="1.5"/></svg>
+            </div>
+            <div>
+              <strong>CS2 放松局</strong>
+              <span>高强度学习间隙的短暂切换</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <span style="font-family:var(--font-serif);font-size:18px;color:var(--fg)">shi<span style="color:var(--warm)">.</span></span>
+        <span>·</span>
+        <span>© 2026 shi · Crafted in Winter</span>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/shi-yitm" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://shi-yitm.github.io" target="_blank" rel="noopener noreferrer">考研自习室</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+    </div>
+  </div>
 </footer>
 
 <script>
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
-document.querySelectorAll('section h2,section .sec-desc').forEach(el=>{el.classList.add('fade');io.observe(el)});
-document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+(() => {
+  'use strict';
+
+  /* 1. Live 2028 Kaoyan Countdown (aligned with shi-yitm.github.io) */
+  const examDate = Date.UTC(2027, 11, 25);
+  const msDay = 86400000;
+  function updateCountdown() {
+    const now = new Date();
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = Math.round((examDate - today) / msDay);
+    const heroEl = document.getElementById('heroDays');
+    const badgeEl = document.getElementById('kaoyanBadge');
+    if (diff > 0) {
+      if (heroEl) heroEl.textContent = String(diff);
+      if (badgeEl) badgeEl.textContent = `距离初试还有 ${diff} 天`;
+    } else if (diff === 0) {
+      if (heroEl) heroEl.textContent = '0';
+      if (badgeEl) badgeEl.textContent = '今天是暂定初试日';
+    } else {
+      if (heroEl) heroEl.textContent = '✓';
+      if (badgeEl) badgeEl.textContent = '已完成初试阶段';
+    }
+  }
+  updateCountdown();
+
+  /* 2. Theme Toggle (雪夜 night / 晴雪 frost) */
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  const themeLabel = document.getElementById('themeLabel');
+  const themeIconMoon = document.getElementById('themeIconMoon');
+  const themeIconSun = document.getElementById('themeIconSun');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  function syncThemeUI() {
+    const isFrost = root.getAttribute('data-theme') === 'frost';
+    if (themeLabel) themeLabel.textContent = isFrost ? '晴雪' : '雪夜';
+    if (themeIconMoon) themeIconMoon.style.display = isFrost ? 'none' : '';
+    if (themeIconSun) themeIconSun.style.display = isFrost ? '' : 'none';
+    if (themeBtn) themeBtn.setAttribute('title', isFrost ? '切换到雪夜模式' : '切换到晴雪模式');
+    if (themeMeta) themeMeta.setAttribute('content', isFrost ? '#f3f5f8' : '#070b12');
+  }
+  syncThemeUI();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'frost' ? 'night' : 'frost';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('shi-winter-theme', next); } catch (e) {}
+      syncThemeUI();
+    });
+  }
+
+  /* 3. Scroll Reveal, Progress Line, and Active Nav */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -4% 0px' });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('in'));
+  }
+
+  const scrollLine = document.getElementById('scrollLine');
+  const navAnchors = Array.from(document.querySelectorAll('#navLinks a'));
+  const sections = navAnchors
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  function onScroll() {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    if (scrollLine && h > 0) {
+      scrollLine.style.width = `${Math.min(100, Math.max(0, (window.scrollY / h) * 100))}%`;
+    }
+    const y = window.scrollY + 180;
+    let activeId = '';
+    for (const sec of sections) {
+      if (sec.offsetTop <= y) activeId = sec.id;
+    }
+    navAnchors.forEach((a) => {
+      a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* 4. Subtle Frost Spotlight Tracking on Cards */
+  document.querySelectorAll('.card, .winter-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+
+  /* 5. Delicate Multi-Depth Winter Snowfall Canvas */
+  const canvas = document.getElementById('snow-canvas');
+  const snowToggle = document.getElementById('snowToggle');
+  const snowLabel = document.getElementById('snowLabel');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let snowEnabled = !reduceMotion;
+  if (snowToggle && snowLabel) {
+    if (!snowEnabled) {
+      document.body.classList.add('snow-paused');
+      snowToggle.setAttribute('aria-pressed', 'false');
+      snowLabel.textContent = '静雪';
+    }
+    snowToggle.addEventListener('click', () => {
+      snowEnabled = !snowEnabled;
+      document.body.classList.toggle('snow-paused', !snowEnabled);
+      snowToggle.setAttribute('aria-pressed', String(snowEnabled));
+      snowLabel.textContent = snowEnabled ? '落雪' : '静雪';
+      if (snowEnabled && !rafId) loop();
+    });
+  }
+
+  let rafId = 0;
+  if (canvas && !reduceMotion) {
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, dpr = 1;
+    let flakes = [];
+    let pointerX = 0;
+    let targetWind = 0;
+    let wind = 0;
+
+    function createFlake(initial) {
+      const depth = Math.random(); // 0 = far, 1 = near
+      return {
+        x: Math.random() * w,
+        y: initial ? Math.random() * h : -12,
+        r: 0.9 + depth * 2.2,
+        vy: 0.28 + depth * 0.72,
+        vx: (Math.random() - 0.5) * 0.25,
+        phase: Math.random() * Math.PI * 2,
+        sway: 0.18 + depth * 0.38,
+        alpha: 0.16 + depth * 0.42,
+        crystal: depth > 0.86
+      };
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(82, Math.max(36, Math.floor((w * h) / 22000)));
+      flakes = Array.from({ length: count }, () => createFlake(true));
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', (e) => {
+      pointerX = (e.clientX / Math.max(1, w) - 0.5) * 2;
+      targetWind = pointerX * 0.45;
+    }, { passive: true });
+
+    resize();
+
+    function drawCrystal(x, y, r, alpha, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.strokeStyle = `rgba(${color},${alpha})`;
+      ctx.lineWidth = 0.8;
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(-r * 1.45, 0);
+        ctx.lineTo(r * 1.45, 0);
+        ctx.stroke();
+        ctx.rotate(Math.PI / 3);
+      }
+      ctx.restore();
+    }
+
+    function loop() {
+      if (!snowEnabled || document.hidden) {
+        rafId = 0;
+        return;
+      }
+      ctx.clearRect(0, 0, w, h);
+      wind += (targetWind - wind) * 0.025;
+      const isFrost = root.getAttribute('data-theme') === 'frost';
+      const rgb = isFrost ? '70,115,155' : '226,240,255';
+
+      for (const f of flakes) {
+        f.phase += 0.011;
+        f.x += f.vx + wind + Math.sin(f.phase) * f.sway;
+        f.y += f.vy;
+
+        if (f.y > h + 14) {
+          f.y = -10;
+          f.x = Math.random() * w;
+        } else if (f.x < -14) {
+          f.x = w + 10;
+        } else if (f.x > w + 14) {
+          f.x = -10;
+        }
+
+        const a = isFrost ? f.alpha * 0.72 : f.alpha;
+        if (f.crystal) {
+          drawCrystal(f.x, f.y, f.r, a * 0.85, rgb);
+        } else {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb},${a})`;
+          ctx.fill();
+        }
+      }
+      rafId = requestAnimationFrame(loop);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && snowEnabled && !rafId) loop();
+    });
+    loop();
+  }
+})();
 </script>
 </body>
 </html>
